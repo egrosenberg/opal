@@ -1,0 +1,6 @@
+allowBuilds:
+  "@carbon/icon-helpers": true
+  "@carbon/icons-react": true
+  better-sqlite3: true
+  esbuild: true
+  sharp: true

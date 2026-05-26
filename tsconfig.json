@@ -1,0 +1,68 @@
+{
+  "compilerOptions": {
+    // File Layout
+    "baseUrl": ".",
+    // Baseurl is deprecated, but app doesn't function without it, not sure the fix
+    "ignoreDeprecations": "6.0",
+    "outDir": "./dist",
+    "paths": {
+      "@db/*": ["./src/db/*"],
+      "@/*": ["./src/app/*"]
+    },
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "types": ["node"],
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    // Style Options
+    // Recommended Options
+    // "isolatedModules": true,
+    // "noUncheckedSideEffectImports": true,
+    // emitted by nextjs
+    "skipLibCheck": true,
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext",
+      "ESNext.Promise",
+      "ES2015",
+      "ES2016",
+      "ES6"
+    ],
+    "allowJs": true,
+    "noEmit": true,
+    "incremental": false,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "target": "ES2024",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "./styled-system/**/*",
+    "src",
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    "globals.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "src/app",
+    "context",
+    "eslint.config.js"
+  ],
+  "exclude": ["node_modules"]
+}

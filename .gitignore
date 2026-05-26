@@ -141,3 +141,14 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+## Panda
+styled-system
+styled-system-studio
+
+## Next
+next-env.d.ts
+.next
+
+## non-pushed data files
+dev-data
