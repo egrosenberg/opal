@@ -1,23 +1,23 @@
 import { NextRequest } from "next/server";
 import { getRouteParams } from "../options-transforms";
-import { database } from "@db/index";
-import { tracks } from "@db/tables/tracks";
+import { getRegistry } from "@db/services/audio/register/registry";
+getRegistry();
 
-export async function GET(request: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
     const { name, options } = await getRouteParams(request);
 
     switch (name) {
       case "test":
-        const db = database();
-        await db
-          .insert(tracks)
-          .values({ path: "C:/_.mp3" })
-          .onConflictDoNothing();
-
-        const data = await db.select().from(tracks);
-
-        return Response.json({ data });
+        await getRegistry().play();
+        return Response.json({ data: "Success" });
+      case "fade-out":
+        await getRegistry().fadeOut();
+        return Response.json({ data: null });
+      case "skip": {
+        await getRegistry().skip();
+        return Response.json({ data: null });
+      }
       default:
         throw new Error(`Unknown route: '${name}'`);
     }

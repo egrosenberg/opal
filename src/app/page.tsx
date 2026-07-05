@@ -2,14 +2,16 @@
 
 import { Button } from "@cerberus/react";
 import { useMutation } from "./api";
-import { svcTest } from "./api/test";
+import { svcFadeOut, svcTest } from "./api/test";
 
 export default function Page() {
-  const { service } = useMutation(svcTest);
+  const { service: play } = useMutation(svcTest);
+  const { service: fadeOut } = useMutation(svcFadeOut);
 
   return (
-    <Button onClick={() => service({})}>
-      Pres me to insert something into the db
-    </Button>
+    <>
+      <Button onClick={() => play()}>Play</Button>
+      <Button onClick={() => fadeOut()}>Fade out</Button>
+    </>
   );
 }

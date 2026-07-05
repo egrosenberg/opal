@@ -1,7 +1,19 @@
 import type { ServiceMetaFn } from "..";
 
-export const svcTest: ServiceMetaFn<(options: unknown) => unknown> = () => ({
-  method: "GET",
-  route: "api/test",
+const route = "api/test";
+
+export const svcTest: ServiceMetaFn<
+  (options: unknown | undefined) => unknown
+> = () => ({
+  method: "POST",
+  route,
   name: "test",
+});
+
+export const svcFadeOut: ServiceMetaFn<
+  (options: unknown | undefined) => unknown
+> = () => ({
+  method: "POST",
+  route,
+  name: "fade-out",
 });

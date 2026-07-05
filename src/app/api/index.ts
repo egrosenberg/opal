@@ -68,11 +68,11 @@ function useService<S extends ServiceFn, O = ServiceArguments<S>>(
 
   const [listenerId, setListenerId] = useState<number | undefined>(undefined);
 
-  const serviceFunction = async (options: O | undefined) => {
+  const serviceFunction = async (options?: O) => {
     setProcessing(true);
 
     const { data, error } = await runQuery({
-      hookOptions: options,
+      hookOptions: options ?? serviceOptions,
       type: meta.method,
       name: meta.name,
       route: meta.route,
@@ -107,7 +107,7 @@ function useService<S extends ServiceFn, O = ServiceArguments<S>>(
     runner = runner.finally(() => serviceFunction(serviceOptions));
   }, [serviceOptions]);
 
-  const service = (options: O | undefined) =>
+  const service = (options?: O) =>
     (runner = runner.finally(() => serviceFunction(options)));
 
   const refetch = () =>
